@@ -1,0 +1,33 @@
+{
+  "pass": false,
+  "first_divergence": 3,
+  "steps": [
+    {
+      "step": 3,
+      "reference_loss": 0.028725672513246536,
+      "resumed_loss": 0.028725672513246536,
+      "differences": [
+        "extras.scheduler._step_count",
+        "extras.scheduler.last_epoch"
+      ]
+    },
+    {
+      "step": 4,
+      "reference_loss": 0.291081964969635,
+      "resumed_loss": 0.291081964969635,
+      "differences": [
+        "extras.scheduler._step_count",
+        "extras.scheduler.last_epoch"
+      ]
+    },
+    {
+      "step": 5,
+      "reference_loss": 0.08125418424606323,
+      "resumed_loss": 0.08125418424606323,
+      "differences": [
+        "extras.scheduler._step_count",
+        "extras.scheduler.last_epoch"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "pass": false,
+  "first_divergence": 3,
+  "steps": [
+    {
+      "step": 3,
+      "reference_loss": 0.028725672513246536,
+      "resumed_loss": 0.40216484665870667,
+      "differences": [
+        "loss",
+        "model.0.bias",
+        "model.0.weight",
+        "model.2.bias",
+        "model.2.weight",
+        "optimizer.state.0.exp_avg",
+        "optimizer.state.0.exp_avg_sq",
+        "optimizer.state.1.exp_avg",
+        "optimizer.state.1.exp_avg_sq",
+        "optimizer.state.2.exp_avg",
+        "optimizer.state.2.exp_avg_sq",
+        "optimizer.state.3.exp_avg",
+        "optimizer.state.3.exp_avg_sq"
+      ]
+    },
+    {
+      "step": 4,
+      "reference_loss": 0.291081964969635,
+      "resumed_loss": 0.23948100209236145,
+      "differences": [
+        "loss",
+        "model.0.bias",
+        "model.0.weight",
+        "model.2.bias",
+        "model.2.weight",
+        "optimizer.state.0.exp_avg",
+        "optimizer.state.0.exp_avg_sq",
+        "optimizer.state.1.exp_avg",
+        "optimizer.state.1.exp_avg_sq",
+        "optimizer.state.2.exp_avg",
+        "optimizer.state.2.exp_avg_sq",
+        "optimizer.state.3.exp_avg",
+        "optimizer.state.3.exp_avg_sq"
+      ]
+    },
+    {
+      "step": 5,
+      "reference_loss": 0.08125418424606323,
+      "resumed_loss": 0.03215570002794266,
+      "differences": [
+        "loss",
+        "model.0.bias",
+        "model.0.weight",
+        "model.2.bias",
+        "model.2.weight",
+        "optimizer.state.0.exp_avg",
+        "optimizer.state.0.exp_avg_sq",
+        "optimizer.state.1.exp_avg",
+        "optimizer.state.1.exp_avg_sq",
+        "optimizer.state.2.exp_avg",
+        "optimizer.state.2.exp_avg_sq",
+        "optimizer.state.3.exp_avg",
+        "optimizer.state.3.exp_avg_sq"
+      ]
+    }
+  ]
+}
