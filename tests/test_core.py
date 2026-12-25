@@ -1,5 +1,8 @@
-import random, unittest
+import random
+import unittest
+
 import torch
+
 from epochforkwitness import demo, differences
 
 

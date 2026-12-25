@@ -1,15 +1,15 @@
 import unittest
-from epochforkwitness import demo, probe
+
 import torch
+
+from epochforkwitness import demo, probe
 
 
 class V02(unittest.TestCase):
     def test_scheduler_omission(self):
         r = demo("missing-extra")
         self.assertFalse(r["pass"])
-        self.assertTrue(
-            any(x.startswith("extras.scheduler") for x in r["steps"][0]["differences"])
-        )
+        self.assertTrue(any(x.startswith("extras.scheduler") for x in r["steps"][0]["differences"]))
 
     def test_scheduler_restored(self):
         self.assertTrue(demo("good")["pass"])

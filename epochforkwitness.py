@@ -1,22 +1,20 @@
 """Exact CPU checkpoint-resume equivalence probe."""
 
-import copy, random, math
+import copy
+import math
+import random
 
 
 def differences(x, y, path="state"):
     import torch
 
     if isinstance(x, torch.Tensor) and isinstance(y, torch.Tensor):
-        return (
-            []
-            if x.shape == y.shape and x.dtype == y.dtype and torch.equal(x, y)
-            else [path]
-        )
-    if type(x) != type(y):
+        return [] if x.shape == y.shape and x.dtype == y.dtype and torch.equal(x, y) else [path]
+    if type(x) is not type(y):
         return [path]
     if isinstance(x, dict):
         out = []
-        for k in x.keys() | y.keys():
+        for k in sorted(x.keys() | y.keys(), key=repr):
             if k not in x or k not in y:
                 out.append(f"{path}.{k}")
             else:
@@ -25,11 +23,7 @@ def differences(x, y, path="state"):
     if isinstance(x, (list, tuple)):
         if len(x) != len(y):
             return [path]
-        return [
-            d
-            for i, (a, b) in enumerate(zip(x, y))
-            for d in differences(a, b, f"{path}[{i}]")
-        ]
+        return [d for i, (a, b) in enumerate(zip(x, y)) for d in differences(a, b, f"{path}[{i}]")]
     return [] if x == y else [path]
 
 
@@ -45,7 +39,12 @@ def probe(
 ):
     import torch
 
-    if prefix < 1 or continuation < 1 or continuation > 100:
+    if (
+        type(prefix) is not int
+        or type(continuation) is not int
+        or prefix < 1
+        or not 1 <= continuation <= 100
+    ):
         raise ValueError("prefix >= 1; continuation 1..100")
     prior = (random.getstate(), torch.random.get_rng_state())
 
@@ -53,23 +52,16 @@ def probe(
         if len(built) == 2:
             return (*built, {}, False)
         if len(built) != 3 or not isinstance(built[2], dict):
-            raise ValueError(
-                "factory must return (model, optimizer[, named_stateful_objects])"
-            )
+            raise ValueError("factory must return (model, optimizer[, named_stateful_objects])")
         if not all(
-            isinstance(k, str)
-            and k
-            and hasattr(v, "state_dict")
-            and hasattr(v, "load_state_dict")
+            isinstance(k, str) and k and hasattr(v, "state_dict") and hasattr(v, "load_state_dict")
             for k, v in built[2].items()
         ):
             raise ValueError("extras must provide state_dict and load_state_dict")
         return (*built, True)
 
     def state(m, o, extras):
-        if any(
-            v.device.type != "cpu" for v in list(m.parameters()) + list(m.buffers())
-        ):
+        if any(v.device.type != "cpu" for v in list(m.parameters()) + list(m.buffers())):
             raise ValueError("CPU model required")
         return copy.deepcopy(
             (
@@ -87,7 +79,8 @@ def probe(
 
     try:
         random.seed(seed)
-        torch.manual_seed(seed)
+        # Seed just the CPU generator covered by this probe.
+        torch.random.default_generator.manual_seed(seed)
         m, o, extras, extended = unpack(factory())
         state(m, o, extras)  # check CPU before running any training step
         for _ in range(prefix):
@@ -137,9 +130,7 @@ def demo(mode):
     import torch
 
     def factory():
-        m = torch.nn.Sequential(
-            torch.nn.Linear(4, 8), torch.nn.Dropout(0.4), torch.nn.Linear(8, 1)
-        )
+        m = torch.nn.Sequential(torch.nn.Linear(4, 8), torch.nn.Dropout(0.4), torch.nn.Linear(8, 1))
         o = torch.optim.Adam(m.parameters(), lr=0.01)
         return (
             m,
@@ -165,18 +156,32 @@ def demo(mode):
     )
 
 
+__version__ = "0.2.1"
+
+
 def main(argv=None):
-    import argparse, json, sys
+    import argparse
+    import json
+    import sys
 
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--version", action="version", version=f"epochforkwitness {__version__}")
+    output = p.add_mutually_exclusive_group()
+    output.add_argument("--summary", action="store_true", help="Print a one-line verdict")
+    output.add_argument("--json", action="store_true", help="Print the full JSON report (default)")
     p.add_argument(
         "--demo",
         choices=["good", "missing-rng", "missing-optimizer", "missing-extra"],
         required=True,
     )
+    a = p.parse_args(argv)
     try:
-        r = demo(p.parse_args(argv).demo)
-        print(json.dumps(r, indent=2))
+        r = demo(a.demo)
+        if a.summary:
+            verdict = "PASS" if r["pass"] else "REVIEW"
+            print(f"{verdict}  steps={len(r['steps'])}  first_divergence={r['first_divergence']}")
+        else:
+            print(json.dumps(r, indent=2))
         return int(not r["pass"])
     except (ValueError, ImportError) as e:
         print(e, file=sys.stderr)

@@ -1,37 +1,151 @@
-# EpochForkWitness
+<p align="center">
+  <img src="assets/banner.svg" alt="EpochForkWitness · Training  /  Checkpoints" width="960">
+</p>
 
-![Actual positive/negative fixture demo](assets/demo.png)
+<h1 align="center">EpochForkWitness</h1>
 
-**Verify interrupted training against an uninterrupted CPU control.**
+<p align="center"><strong>Find the first step where a resumed run diverges.</strong></p>
 
-## Why
-A checkpoint can reload successfully and still resume a different training trajectory. Compare losses, model state and optimizer state after **every** continuation step, rather than just checking that loading succeeded.
+<p align="center"><img src="assets/badges.svg" alt="Python 3.10+ · Dependencies 1 · Version 0.2.1 · Ruff 0.17.8 · License 0BSD" width="630"></p>
 
-```sh
-python epochforkwitness.py --demo good
-python epochforkwitness.py --demo missing-rng
-python epochforkwitness.py --demo missing-optimizer
+<p align="center"><strong>English</strong> · <a href="README.zh-CN.md">简体中文</a> · <a href="examples/">Examples</a> · <a href="tests/">Tests</a></p>
+
+[Quick start](#quick-start) · [Integration](#integration) · [Data contract](#data-contract) · [CLI reference](#cli-reference) · [Scope and limits](#scope-and-limits) · [Development and verification](#development-and-verification)
+
+## Why EpochForkWitness?
+
+The bundled scheduler example has identical losses on steps 3, 4 and 5. Its resumed scheduler already disagrees on step 3. Compare registered state before treating a matching loss curve as evidence of a correct restart.
+
+- Weights reload while Adam moments silently restart at zero.
+- Dropout draws a new mask because the random state was lost.
+- The learning-rate scheduler resumes with a different epoch counter.
+
+![The loss matches while the scheduler drifts](assets/concept.svg)
+
+## Quick start
+
+From the repository root, use Python 3.10+ · `torch>=2.5`.
+
+On Linux and Windows, install the CPU build used by CI first. On macOS use `python -m pip install torch==2.5.1`.
+
+```bash
+python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.5.1
 ```
-The latter two are intentional negative controls (exit 1). Good exits 0. API: `probe(factory, step, prefix, continuation, restore_rng=True, restore_optimizer=True, seed=19)`; factory returns a CPU model and optimizer, step(model,opt) returns a scalar loss. The observer snapshots the model/optimizer and Python and CPU Torch RNG at the fork, then reconstructs the objects and compares exact values to the original continuation. No disk pickle or arbitrary model downloads.
 
-中文：训练中断恢复后，即使模型权重成功载入，也可能丢失 Adam 动量、随机数状态。对连续训练与重建恢复逐步比较，精确定位首个不一致步骤/状态键。仅测试用户提供的固定 CPU 单进程训练循环；不覆盖 GPU、分布式、数据加载器和学习率调度器的自动恢复，也不保证跨平台重现。见 [PyTorch reproducibility](https://pytorch.org/docs/stable/notes/randomness.html)。
+```bash
+python -m pip install .
+epochforkwitness --demo good --summary
+python -m epochforkwitness --demo good --json
+```
 
-## Development
+To exercise a deliberate failure directly from the checkout, run the next command. Exit `1` is expected. Omit `--summary` for the full JSON report.
 
-Run `python -m unittest discover -s tests -v` from this directory. Install from this checkout with `python -m pip install .` to use `epochforkwitness`. Not a published registry package. License: 0BSD.
+```bash
+python epochforkwitness.py --demo missing-extra --summary
+```
 
-## Release example
+![Recorded CLI output and exit codes for EpochForkWitness](assets/demo.svg)
 
-Actual CLI output is saved in `examples/safe-report.json` and `examples/broken-report.json`. The demos deliberately exercise positive and negative cases; these are synthetic fixtures, not performance benchmarks. Both exit codes are tested.
+[Passing report](examples/safe-report.json) · [Failing report](examples/scheduler-broken-report.json) · [Original plot](assets/demo.png). Both controls use synthetic data.
 
-GitHub Actions builds the sdist and wheel on Linux, macOS and Windows (Python 3.11/3.12), installs the wheel and verifies the console entry point outside the source tree. Hosted CI has not run yet. For a local release check, use a fresh virtual environment: install `build`, run `python -m build`, then `python tools/check_release.py --install` and the tests from the repository root.
+## Integration
 
-For CPU-only installations on Linux/Windows, install the official CPU PyTorch build first: `python -m pip install --index-url https://download.pytorch.org/whl/cpu torch`, then install this checkout.
+`probe` takes an in-memory snapshot after the prefix, continues the original loop, rebuilds the model and replays the same steps. It compares the loss, tensor values, shapes, dtypes and nested state keys after each step. Python and CPU Torch random states are restored on exit.
 
-## v0.2.0 improvements
+```python
+import torch
+from epochforkwitness import probe
 
-Register schedulers or samplers implementing state_dict/load_state_dict via factory returning (model, optimizer, {name: object}); step then receives the same named mapping. Exact comparison includes each extra state. New negative control: `--demo missing-extra` demonstrates a lost scheduler state. 自定义状态对象和学习率调度器也纳入恢复检查。
 
-### Regenerate the demonstration graphic
+def factory():
+    model = torch.nn.Linear(2, 1)
+    return model, torch.optim.SGD(model.parameters(), lr=0.1, momentum=0.9)
 
-`python -m pip install matplotlib` then `python assets/render_demo.py`. The included PNG and editable SVG come from the saved local fixture reports, not invented benchmarks.
+
+def step(model, optimizer):
+    optimizer.zero_grad()
+    loss = model(torch.ones(1, 2)).square().mean()
+    loss.backward()
+    optimizer.step()
+    return loss.detach()
+
+
+assert probe(factory, step, prefix=2, continuation=3)["pass"]
+```
+
+The [scheduler case](examples/scheduler-broken-report.json) uses `--demo missing-extra`. The [RNG case](examples/broken-report.json) uses `--demo missing-rng`. Set `restore_rng`, `restore_optimizer` or `restore_extras` to `False` independently to isolate omissions.
+
+Run the built-in control after installation. For your own integration, assert the API result in a project test.
+
+```yaml
+- name: Check EpochForkWitness control
+  run: python -m epochforkwitness --demo good --summary
+```
+
+## Data contract
+
+| Field | Contract |
+|---|---|
+| `factory()` | Return a CPU model and optimizer. Optionally add a dictionary of named objects with `state_dict` and `load_state_dict`. |
+| `step` | Return a finite scalar loss. A third factory result also becomes the third step argument. |
+| `prefix, continuation` | Positive integer prefix, 1–100 continuation steps. Defaults are 2 and 3. Default seed is 19. |
+| `first_divergence` | First different step, or null. `steps` records both losses and differing key paths. |
+
+First `steps` record from the failing report
+
+```json
+{
+  "step": 3,
+  "reference_loss": 0.028725672513246536,
+  "resumed_loss": 0.028725672513246536,
+  "differences": [
+    "extras.scheduler._step_count",
+    "extras.scheduler.last_epoch"
+  ]
+}
+```
+
+## CLI reference
+
+| Argument | Behavior |
+|---|---|
+| `--demo` | Choose `good`, `missing-rng`, `missing-optimizer` or `missing-extra`. |
+| `--summary` | Print a one-line verdict and counts. |
+| `--json` | Print the full report. This is the default. |
+| `--version` | Show the release version. |
+| `-h, --help` | List options and usage. |
+
+| Exit | Meaning |
+|---|---|
+| `0` | Control passed or the requested help or version was displayed. |
+| `1` | A valid run produced findings. |
+| `2` | Invalid arguments, data or input file. |
+
+## Scope and limits
+
+Use a small, deterministic CPU loop. GPU, distributed workers, data-loader state and unregistered generators are outside the comparison. Exact loss values can vary across builds. The supplied reports describe one run.
+
+[PyTorch reproducibility](https://pytorch.org/docs/stable/notes/randomness.html)
+
+## Development and verification
+
+Use a fresh environment and a clean `dist/` directory. [CI](.github/workflows/ci.yml) covers Python 3.11 and 3.12 on Linux, Windows and macOS.
+
+```bash
+# Linux / Windows. See Quick start for macOS.
+python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.5.1
+python -m pip install build "ruff==0.17.8"
+ruff check .
+ruff format --check .
+python -m build
+python tools/check_release.py --install
+python -m unittest discover -s tests -v
+```
+
+The [release check](tools/check_release.py) runs the installed command from a temporary directory. To regenerate the original plot separately, install `matplotlib` and run `python assets/render_demo.py`. This writes `demo.png` and `fixture-chart.svg` under `assets/`.
+
+[Changelog](CHANGELOG.md) · [GitHub Actions](https://github.com/llwwx/EpochForkWitness/actions/workflows/ci.yml)
+
+## License
+
+[0BSD](LICENSE)
