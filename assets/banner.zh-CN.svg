@@ -1,30 +1,59 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" aria-labelledby="title desc">
-<title id="title">EpochForkWitness · 训练  /  断点恢复</title>
-<desc id="desc">找出恢复训练后首次出现差异的步骤。</desc>
-<defs><linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101e35"/><stop offset="1" stop-color="#080f1e"/></linearGradient><radialGradient id="a"><stop stop-color="#c7a6fe" stop-opacity=".11"/><stop offset="1" stop-color="#c7a6fe" stop-opacity="0"/></radialGradient></defs>
-<rect x="0" y="0" width="960" height="280" rx="18" fill="url(#base)" stroke="none"/>
-<rect x="330" y="0" width="630" height="280" rx="18" fill="url(#a)" stroke="none"/>
+<title id="title">损失相同，状态不同</title>
+<desc id="desc">损失相同，状态不同</desc>
+<defs>
+<linearGradient id="ink" x1="0" y1="0" x2="1" y2="1"><stop offset="0.0" stop-color="#111c3d"/><stop offset="0.5" stop-color="#1c2353"/><stop offset="1.0" stop-color="#453e94"/></linearGradient>
+<radialGradient id="field"><stop stop-color="#6865d6"/><stop offset="1" stop-color="#6865d6" stop-opacity="0"/></radialGradient>
+</defs>
 <g xml:space="preserve">
-<g transform="translate(43 39)">
-<path d="M2 2v16h16M2 3l15 15M2 3h15v6" fill="none" stroke="#c7a6fe" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-</g>
-<text x="79" y="56" text-anchor="start" fill="#c7a6fe" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="15" font-weight="680">训练  /  断点恢复</text>
-<text x="40" y="126" text-anchor="start" fill="#edf6ff" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="48" font-weight="750">EpochForkWitness</text>
-<text x="42" y="166" text-anchor="start" fill="#adc0d5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="20" font-weight="500">找出恢复训练后首次出现差异的步骤。</text>
-<rect x="42" y="207" width="88" height="32" rx="8" fill="#152843" stroke="#28425e"/>
-<text x="86.0" y="228" text-anchor="middle" fill="#edf6ff" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="14" font-weight="600">CPU 回放</text>
-<rect x="140" y="207" width="84" height="32" rx="8" fill="#152843" stroke="#28425e"/>
-<text x="182.0" y="228" text-anchor="middle" fill="#edf6ff" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="14" font-weight="600">优化器</text>
-<rect x="234" y="207" width="84" height="32" rx="8" fill="#152843" stroke="#28425e"/>
-<text x="276.0" y="228" text-anchor="middle" fill="#edf6ff" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="14" font-weight="600">调度器</text>
-<rect x="553" y="27" width="380" height="226" rx="13" fill="#112239" stroke="#28425e"/>
-<circle cx="581" cy="57" r="5" fill="#c7a6fe"/>
-<text x="597" y="63" text-anchor="start" fill="#edf6ff" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="17" font-weight="620">遗漏调度器</text>
-<path d="M578 81h330" fill="none" stroke="#28425e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="578" y="145" text-anchor="start" fill="#c7a6fe" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="51" font-weight="700">3</text>
-<text x="580" y="175" text-anchor="start" fill="#adc0d5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="17" font-weight="500">首次差异步</text>
-<path d="M578 193h330" fill="none" stroke="#28425e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="580" y="229" text-anchor="start" fill="#edf6ff" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="15" font-weight="500">StepLR</text>
-<text x="908" y="229" text-anchor="end" fill="#edf6ff" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="15" font-weight="500">Adam</text>
+<rect x="0" y="0" width="960" height="280" rx="0" fill="#101b3d"/>
+<rect x="0" y="0" width="960" height="280" fill="url(#ink)"/>
+<ellipse cx="834" cy="59" rx="466" ry="236" fill="url(#field)" opacity="0.76"/>
+<path d="M447 142.0 C614 142.0 606 80 719 77 L982 77" fill="none" stroke="#9495f3" stroke-width="0.75" opacity="0.48"/>
+<path d="M447 142.0 C614 142.0 606 213 719 212 L982 212" fill="none" stroke="#ffa288" stroke-width="0.7" opacity="0.4"/>
+<path d="M447 142.8 C614 142.8 606 78 719 75 L982 75" fill="none" stroke="#9495f3" stroke-width="0.75" opacity="0.48"/>
+<path d="M447 142.8 C614 142.8 606 216 719 215 L982 215" fill="none" stroke="#ffa288" stroke-width="0.7" opacity="0.4"/>
+<path d="M447 143.6 C614 143.6 606 76 719 73 L982 73" fill="none" stroke="#9495f3" stroke-width="0.75" opacity="0.48"/>
+<path d="M447 143.6 C614 143.6 606 219 719 218 L982 218" fill="none" stroke="#ffa288" stroke-width="0.7" opacity="0.4"/>
+<path d="M447 144.4 C614 144.4 606 74 719 71 L982 71" fill="none" stroke="#9495f3" stroke-width="0.75" opacity="0.48"/>
+<path d="M447 144.4 C614 144.4 606 222 719 221 L982 221" fill="none" stroke="#ffa288" stroke-width="0.7" opacity="0.4"/>
+<path d="M447 145.2 C614 145.2 606 72 719 69 L982 69" fill="none" stroke="#9495f3" stroke-width="0.75" opacity="0.48"/>
+<path d="M447 145.2 C614 145.2 606 225 719 224 L982 224" fill="none" stroke="#ffa288" stroke-width="0.7" opacity="0.4"/>
+<path d="M447 146.0 C614 146.0 606 70 719 67 L982 67" fill="none" stroke="#9495f3" stroke-width="0.75" opacity="0.48"/>
+<path d="M447 146.0 C614 146.0 606 228 719 227 L982 227" fill="none" stroke="#ffa288" stroke-width="0.7" opacity="0.4"/>
+<path d="M447 146.8 C614 146.8 606 68 719 65 L982 65" fill="none" stroke="#9495f3" stroke-width="0.75" opacity="0.48"/>
+<path d="M447 146.8 C614 146.8 606 231 719 230 L982 230" fill="none" stroke="#ffa288" stroke-width="0.7" opacity="0.4"/>
+<path d="M447 147.6 C614 147.6 606 66 719 63 L982 63" fill="none" stroke="#9495f3" stroke-width="0.75" opacity="0.48"/>
+<path d="M447 147.6 C614 147.6 606 234 719 233 L982 233" fill="none" stroke="#ffa288" stroke-width="0.7" opacity="0.4"/>
+<path d="M447 148.4 C614 148.4 606 64 719 61 L982 61" fill="none" stroke="#9495f3" stroke-width="0.75" opacity="0.48"/>
+<path d="M447 148.4 C614 148.4 606 237 719 236 L982 236" fill="none" stroke="#ffa288" stroke-width="0.7" opacity="0.4"/>
+<path d="M447 149.2 C614 149.2 606 62 719 59 L982 59" fill="none" stroke="#9495f3" stroke-width="0.75" opacity="0.48"/>
+<path d="M447 149.2 C614 149.2 606 240 719 239 L982 239" fill="none" stroke="#ffa288" stroke-width="0.7" opacity="0.4"/>
+<text x="40" y="47" font-size="16" fill="#c9d7ff" font-weight="700" font-family="'Segoe UI','Helvetica Neue',Arial,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" text-anchor="start" letter-spacing="2.1">检查点回放</text>
+<text x="36" y="118" font-size="54" fill="#ffffff" font-weight="630" font-family="'Segoe UI','Helvetica Neue',Arial,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" text-anchor="start" letter-spacing="-1.5">损失相同，</text>
+<text x="36" y="179" font-size="51" fill="#ffffff" font-weight="630" font-family="'Segoe UI','Helvetica Neue',Arial,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" text-anchor="start" letter-spacing="-1.6">状态不同。</text>
+<text x="41" y="237" font-size="19" fill="#c9d7ff" font-weight="500" font-family="'Segoe UI','Helvetica Neue',Arial,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" text-anchor="start">CPU 续训时遗漏调度器</text>
+<path d="M450 142 C615 142 607 78 718 78 H960" fill="none" stroke="#c1f5ee" stroke-width="3"/>
+<path d="M450 142 C615 142 607 210 718 210 H960" fill="none" stroke="#ffc799" stroke-width="3"/>
+<circle cx="510" cy="142" r="11" fill="#ffffff" stroke="#101b3d" stroke-width="3"/>
+<text x="506" y="176" font-size="15" fill="#ffffff" font-weight="600" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="middle">分叉</text>
+<text x="716" y="40" font-size="18" fill="#c1f5ee" font-weight="650" font-family="'Segoe UI','Helvetica Neue',Arial,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" text-anchor="start">连续训练</text>
+<text x="716" y="258" font-size="18" fill="#ffc799" font-weight="650" font-family="'Segoe UI','Helvetica Neue',Arial,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" text-anchor="start">恢复训练</text>
+<line x1="731" y1="94" x2="731" y2="192" stroke="#c9d7ff" stroke-width="1" opacity="0.5" stroke-dasharray="3 4"/>
+<circle cx="731" cy="78" r="8" fill="#101b3d" stroke="#bcffef" stroke-width="3"/>
+<polygon points="722,210 731,201 740,210 731,219" fill="#101b3d" stroke="#ffc799" stroke-width="3"/>
+<rect x="703" y="124" width="56" height="37" rx="6" fill="#101b3d"/>
+<text x="731" y="150" font-size="22" fill="#ffffff" font-weight="600" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="middle">3</text>
+<line x1="816" y1="94" x2="816" y2="192" stroke="#c9d7ff" stroke-width="1" opacity="0.5" stroke-dasharray="3 4"/>
+<circle cx="816" cy="78" r="8" fill="#101b3d" stroke="#bcffef" stroke-width="3"/>
+<polygon points="807,210 816,201 825,210 816,219" fill="#101b3d" stroke="#ffc799" stroke-width="3"/>
+<rect x="788" y="124" width="56" height="37" rx="6" fill="#101b3d"/>
+<text x="816" y="150" font-size="22" fill="#ffffff" font-weight="600" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="middle">4</text>
+<line x1="901" y1="94" x2="901" y2="192" stroke="#c9d7ff" stroke-width="1" opacity="0.5" stroke-dasharray="3 4"/>
+<circle cx="901" cy="78" r="8" fill="#101b3d" stroke="#bcffef" stroke-width="3"/>
+<polygon points="892,210 901,201 910,210 901,219" fill="#101b3d" stroke="#ffc799" stroke-width="3"/>
+<rect x="873" y="124" width="56" height="37" rx="6" fill="#101b3d"/>
+<text x="901" y="150" font-size="22" fill="#ffffff" font-weight="600" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="middle">5</text>
+<text x="666" y="149" font-size="16" fill="#c9d7ff" font-weight="500" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="end">步数</text>
 </g>
 </svg>

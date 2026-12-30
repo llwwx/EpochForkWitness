@@ -1,42 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="344" viewBox="0 0 960 344" role="img" aria-labelledby="title desc">
-<title id="title">EpochForkWitness · The loss matches while the scheduler drifts</title>
-<desc id="desc">Continuous run / step 3  /  reference_loss / 0.028725672513246536 / differences = [] / Missing scheduler / step 3  /  resumed_loss / 0.028725672513246536 / extras.scheduler.last_epoch</desc>
-<defs><linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101e35"/><stop offset="1" stop-color="#080f1e"/></linearGradient><radialGradient id="a"><stop stop-color="#c7a6fe" stop-opacity=".11"/><stop offset="1" stop-color="#c7a6fe" stop-opacity="0"/></radialGradient></defs>
-<rect x="0" y="0" width="960" height="344" rx="18" fill="url(#base)" stroke="none"/>
-<rect x="330" y="0" width="630" height="344" rx="18" fill="url(#a)" stroke="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="354" viewBox="0 0 960 354" role="img" aria-labelledby="title desc">
+<title id="title">Scheduler state, field by field</title>
+<desc id="desc">Scheduler state, field by field</desc>
+<defs>
+</defs>
 <g xml:space="preserve">
-<text x="34" y="46" text-anchor="start" fill="#edf6ff" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="25" font-weight="700">The loss matches while the scheduler drifts</text>
-<rect x="30" y="70" width="439" height="248" rx="13" fill="#0e1d32" stroke="#28425e"/>
-<text x="52" y="106" text-anchor="start" fill="#68e9c0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="18" font-weight="680">Continuous run</text>
-<text x="52" y="143" text-anchor="start" fill="#adc0d5" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="16.5" font-weight="500">step 3  /  reference_loss</text>
-<text x="52" y="257" text-anchor="start" fill="#edf6ff" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="24" font-weight="670">0.028725672513246536</text>
-<text x="52" y="293" text-anchor="start" fill="#68e9c0" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="16" font-weight="540">differences = []</text>
-<rect x="53" y="168" width="82" height="39" rx="7" fill="#243954" stroke="none"/>
-<text x="94.0" y="193" text-anchor="middle" fill="#edf6ff" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="650">fork</text>
-<path d="M140 184l4 4-4 4" fill="none" stroke="#7996b7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="151" y="168" width="82" height="39" rx="7" fill="#68e9c0" stroke="none"/>
-<text x="192.0" y="193" text-anchor="middle" fill="#0b1425" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="650">step 3</text>
-<path d="M238 184l4 4-4 4" fill="none" stroke="#7996b7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="250" y="168" width="82" height="39" rx="7" fill="#243954" stroke="none"/>
-<text x="291.0" y="193" text-anchor="middle" fill="#edf6ff" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="650">step 4</text>
-<path d="M337 184l4 4-4 4" fill="none" stroke="#7996b7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="349" y="168" width="82" height="39" rx="7" fill="#243954" stroke="none"/>
-<text x="390.0" y="193" text-anchor="middle" fill="#edf6ff" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="650">step 5</text>
-<rect x="491" y="70" width="439" height="248" rx="13" fill="#0e1d32" stroke="#28425e"/>
-<text x="513" y="106" text-anchor="start" fill="#ffae86" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="18" font-weight="680">Missing scheduler</text>
-<text x="513" y="143" text-anchor="start" fill="#adc0d5" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="16.5" font-weight="500">step 3  /  resumed_loss</text>
-<text x="513" y="257" text-anchor="start" fill="#edf6ff" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="24" font-weight="670">0.028725672513246536</text>
-<text x="513" y="293" text-anchor="start" fill="#ffae86" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="16" font-weight="540">extras.scheduler.last_epoch</text>
-<rect x="514" y="168" width="82" height="39" rx="7" fill="#243954" stroke="none"/>
-<text x="555.0" y="193" text-anchor="middle" fill="#edf6ff" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="650">fork</text>
-<path d="M601 184l4 4-4 4" fill="none" stroke="#7996b7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="612" y="168" width="82" height="39" rx="7" fill="#ffae86" stroke="none"/>
-<text x="653.0" y="193" text-anchor="middle" fill="#0b1425" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="650">step 3</text>
-<path d="M699 184l4 4-4 4" fill="none" stroke="#7996b7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="711" y="168" width="82" height="39" rx="7" fill="#243954" stroke="none"/>
-<text x="752.0" y="193" text-anchor="middle" fill="#edf6ff" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="650">step 4</text>
-<path d="M798 184l4 4-4 4" fill="none" stroke="#7996b7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="810" y="168" width="82" height="39" rx="7" fill="#243954" stroke="none"/>
-<text x="851.0" y="193" text-anchor="middle" fill="#edf6ff" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="650">step 5</text>
+<rect x="0" y="0" width="960" height="354" rx="0" fill="#f7f8ff"/>
+<text x="34" y="48" font-size="31" fill="#101b3d" font-weight="680" font-family="'Segoe UI','Helvetica Neue',Arial,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" text-anchor="start">Which fields stay different?</text>
+<text x="927" y="45" font-size="17" fill="#354468" font-weight="600" font-family="'Segoe UI','Helvetica Neue',Arial,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" text-anchor="end">scheduler  /  missing-extra</text>
+<text x="403" y="92" font-size="17" fill="#4235bf" font-weight="700" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="middle">Load</text>
+<text x="554" y="92" font-size="17" fill="#4235bf" font-weight="700" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="middle">Step 3</text>
+<text x="705" y="92" font-size="17" fill="#4235bf" font-weight="700" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="middle">Step 4</text>
+<text x="856" y="92" font-size="17" fill="#4235bf" font-weight="700" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="middle">Step 5</text>
+<text x="35" y="92" font-size="16" fill="#354468" font-weight="650" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start" letter-spacing="1.4">FIELD</text>
+<text x="38" y="139" font-size="21" fill="#101b3d" font-weight="650" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">_last_lr[0]</text>
+<rect x="335" y="106" width="137" height="48" rx="6" fill="#fce6df"/>
+<text x="404" y="137" font-size="18" fill="#c4462a" font-weight="680" font-family="'Segoe UI','Helvetica Neue',Arial,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" text-anchor="middle">differs</text>
+<rect x="486" y="106" width="137" height="48" rx="6" fill="#d6f4ed"/>
+<text x="555" y="137" font-size="18" fill="#007c75" font-weight="680" font-family="'Segoe UI','Helvetica Neue',Arial,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" text-anchor="middle">matches</text>
+<rect x="637" y="106" width="137" height="48" rx="6" fill="#d6f4ed"/>
+<text x="706" y="137" font-size="18" fill="#007c75" font-weight="680" font-family="'Segoe UI','Helvetica Neue',Arial,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" text-anchor="middle">matches</text>
+<rect x="788" y="106" width="137" height="48" rx="6" fill="#d6f4ed"/>
+<text x="857" y="137" font-size="18" fill="#007c75" font-weight="680" font-family="'Segoe UI','Helvetica Neue',Arial,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" text-anchor="middle">matches</text>
+<text x="38" y="197" font-size="21" fill="#101b3d" font-weight="650" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">_step_count</text>
+<rect x="335" y="164" width="137" height="48" rx="6" fill="#fce6df"/>
+<text x="404" y="195" font-size="18" fill="#c4462a" font-weight="680" font-family="'Segoe UI','Helvetica Neue',Arial,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" text-anchor="middle">differs</text>
+<rect x="486" y="164" width="137" height="48" rx="6" fill="#fce6df"/>
+<text x="555" y="195" font-size="18" fill="#c4462a" font-weight="680" font-family="'Segoe UI','Helvetica Neue',Arial,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" text-anchor="middle">differs</text>
+<rect x="637" y="164" width="137" height="48" rx="6" fill="#fce6df"/>
+<text x="706" y="195" font-size="18" fill="#c4462a" font-weight="680" font-family="'Segoe UI','Helvetica Neue',Arial,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" text-anchor="middle">differs</text>
+<rect x="788" y="164" width="137" height="48" rx="6" fill="#fce6df"/>
+<text x="857" y="195" font-size="18" fill="#c4462a" font-weight="680" font-family="'Segoe UI','Helvetica Neue',Arial,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" text-anchor="middle">differs</text>
+<text x="38" y="255" font-size="21" fill="#101b3d" font-weight="650" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">last_epoch</text>
+<rect x="335" y="222" width="137" height="48" rx="6" fill="#fce6df"/>
+<text x="404" y="253" font-size="18" fill="#c4462a" font-weight="680" font-family="'Segoe UI','Helvetica Neue',Arial,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" text-anchor="middle">differs</text>
+<rect x="486" y="222" width="137" height="48" rx="6" fill="#fce6df"/>
+<text x="555" y="253" font-size="18" fill="#c4462a" font-weight="680" font-family="'Segoe UI','Helvetica Neue',Arial,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" text-anchor="middle">differs</text>
+<rect x="637" y="222" width="137" height="48" rx="6" fill="#fce6df"/>
+<text x="706" y="253" font-size="18" fill="#c4462a" font-weight="680" font-family="'Segoe UI','Helvetica Neue',Arial,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" text-anchor="middle">differs</text>
+<rect x="788" y="222" width="137" height="48" rx="6" fill="#fce6df"/>
+<text x="857" y="253" font-size="18" fill="#c4462a" font-weight="680" font-family="'Segoe UI','Helvetica Neue',Arial,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" text-anchor="middle">differs</text>
+<line x1="35" y1="285" x2="924" y2="285" stroke="#c9d7ff" stroke-width="1"/>
+<text x="38" y="326" font-size="19" fill="#354468" font-weight="600" font-family="'Segoe UI','Helvetica Neue',Arial,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" text-anchor="start">Loss in both runs</text>
+<text x="403" y="328" font-size="19" fill="#354468" font-weight="600" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="middle">—</text>
+<text x="554" y="328" font-size="19" fill="#101b3d" font-weight="600" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="middle">0.028726</text>
+<text x="705" y="328" font-size="19" fill="#101b3d" font-weight="600" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="middle">0.291082</text>
+<text x="856" y="328" font-size="19" fill="#101b3d" font-weight="600" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="middle">0.081254</text>
 </g>
 </svg>

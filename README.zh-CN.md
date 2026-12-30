@@ -1,18 +1,14 @@
-<p align="center">
-  <img src="assets/banner.zh-CN.svg" alt="EpochForkWitness · 训练  /  断点恢复" width="960">
-</p>
-
 <h1 align="center">EpochForkWitness</h1>
 
-<p align="center"><strong>找出恢复训练后首次出现差异的步骤。</strong></p>
+<p align="center"><strong>逐步对比 PyTorch 断点续训与连续训练。</strong></p>
 
-<p align="center"><img src="assets/badges.zh-CN.svg" alt="Python 3.10+ · 运行依赖 1 · 版本 0.2.1 · Ruff 0.17.8 · 许可 0BSD" width="538"></p>
+<p align="center"><img src="assets/banner.zh-CN.svg" alt="从同一个分叉点开始，对比两条路径上的第 3 至 5 步。" width="960"></p>
 
 <p align="center"><a href="README.md">English</a> · <strong>简体中文</strong> · <a href="examples/">示例</a> · <a href="tests/">测试</a></p>
 
-[快速开始](#快速开始) · [集成方式](#集成方式) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [适用范围与限制](#适用范围与限制) · [开发与验证](#开发与验证)
+<p align="center"><img src="assets/badges.zh-CN.svg" alt="Python 3.10+ · 运行依赖 1 · 版本 0.2.1 · Ruff 0.17.8 · 许可 0BSD" width="531"></p>
 
-**一分钟复现，需 CPU PyTorch ≥ 2.5** · 恢复训练时，即使损失一致，调度器计数也可能丢失。在第一次优化器更新前检查恢复状态。
+**一分钟排查断点续训**  ·  示例漏掉了调度器，第 3 至 5 步的损失却依然和连续训练完全一致。在仓库根目录用 CPU 版 PyTorch 2.5+ 检查首次更新前的状态。
 
 ```bash
 python epochforkwitness.py --demo missing-extra --check-restore --summary
@@ -22,7 +18,9 @@ python epochforkwitness.py --demo missing-extra --check-restore --summary
 REVIEW  steps=3  first_divergence=3  restore_differences=3
 ```
 
-此反例退出码为 `1`。加载时已有三个调度器字段不同。恢复后一共对照三次 CPU 更新（第 3 至 5 步），其中第一次更新后学习率字段就恢复一致了。
+预期退出码为 `1`。加载时有三个调度器字段不同。第 3 步更新后 `_last_lr[0]` 恢复一致，另外两个计数器直到第 5 步仍然不同。
+
+[快速开始](#快速开始) · [集成方式](#集成方式) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [适用范围与限制](#适用范围与限制) · [开发与验证](#开发与验证)
 
 ## 为什么使用 EpochForkWitness
 
@@ -32,7 +30,7 @@ REVIEW  steps=3  first_divergence=3  restore_differences=3
 - 随机状态丢失，Dropout 重新采样了掩码。
 - 学习率调度器的轮次计数与连续训练不同。
 
-![损失相同，调度器状态已经偏离](assets/concept.zh-CN.svg)
+![加载后有三处字段不一致，后续每步仍有两处差异。](assets/concept.zh-CN.svg)
 
 ## 快速开始
 
@@ -56,7 +54,7 @@ python -m epochforkwitness --demo good --json
 python epochforkwitness.py --demo missing-extra --summary
 ```
 
-![实测命令行输出与退出码 · EpochForkWitness](assets/demo.zh-CN.svg)
+![恢复检查能在首次更新前发现三个不同的字段。](assets/demo.zh-CN.svg)
 
 [通过报告](examples/safe-report.json) · [失败报告](examples/scheduler-broken-report.json) · [原始图表](assets/demo.png)。对照案例使用合成数据。
 

@@ -1,18 +1,14 @@
-<p align="center">
-  <img src="assets/banner.svg" alt="EpochForkWitness · Training  /  Checkpoints" width="960">
-</p>
-
 <h1 align="center">EpochForkWitness</h1>
 
-<p align="center"><strong>Find the first step where a resumed run diverges.</strong></p>
+<p align="center"><strong>Compare a checkpoint restart with uninterrupted PyTorch training.</strong></p>
 
-<p align="center"><img src="assets/badges.svg" alt="Python 3.10+ · Dependencies 1 · Version 0.2.1 · Ruff 0.17.8 · License 0BSD" width="630"></p>
+<p align="center"><img src="assets/banner.svg" alt="Two runs replay updates 3 to 5 from the same fork." width="960"></p>
 
 <p align="center"><strong>English</strong> · <a href="README.zh-CN.md">简体中文</a> · <a href="examples/">Examples</a> · <a href="tests/">Tests</a></p>
 
-[Quick start](#quick-start) · [Integration](#integration) · [Data contract](#data-contract) · [CLI reference](#cli-reference) · [Scope and limits](#scope-and-limits) · [Development and verification](#development-and-verification)
+<p align="center"><img src="assets/badges.svg" alt="Python 3.10+ · Dependencies 1 · Version 0.2.1 · Ruff 0.17.8 · License 0BSD" width="635"></p>
 
-**One minute with CPU PyTorch ≥ 2.5** · A restart can lose scheduler counters even when losses agree. Check the restored state before the first optimizer step.
+**Inspect a restart before the first update**  ·  The bundled CPU example drops the scheduler. Its losses still match through step 5. Run this with PyTorch 2.5+ from the checkout.
 
 ```bash
 python epochforkwitness.py --demo missing-extra --check-restore --summary
@@ -22,7 +18,9 @@ python epochforkwitness.py --demo missing-extra --check-restore --summary
 REVIEW  steps=3  first_divergence=3  restore_differences=3
 ```
 
-The deliberate omission exits `1`. Three scheduler fields differ at load time. The replay covers three CPU updates in total (steps 3–5). The learning-rate entry matches again after the first of these updates.
+Expect exit `1`. At load time three scheduler fields differ. After step 3, `_last_lr[0]` matches again. The two counters still disagree through step 5.
+
+[Quick start](#quick-start) · [Integration](#integration) · [Data contract](#data-contract) · [CLI reference](#cli-reference) · [Scope and limits](#scope-and-limits) · [Development and verification](#development-and-verification)
 
 ## Why EpochForkWitness?
 
@@ -32,7 +30,7 @@ The bundled scheduler example has identical losses on steps 3, 4 and 5. Its resu
 - Dropout draws a new mask because the random state was lost.
 - The learning-rate scheduler resumes with a different epoch counter.
 
-![The loss matches while the scheduler drifts](assets/concept.svg)
+![Three scheduler fields differ on load. Two still differ at each replay step.](assets/concept.svg)
 
 ## Quick start
 
@@ -56,7 +54,7 @@ To exercise a deliberate failure directly from the checkout, run the next comman
 python epochforkwitness.py --demo missing-extra --summary
 ```
 
-![Recorded CLI output and exit codes for EpochForkWitness](assets/demo.svg)
+![The restore check exposes three differences before any update.](assets/demo.svg)
 
 [Passing report](examples/safe-report.json) · [Failing report](examples/scheduler-broken-report.json) · [Original plot](assets/demo.png). Both controls use synthetic data.
 
