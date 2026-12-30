@@ -12,6 +12,18 @@
 
 [Quick start](#quick-start) · [Integration](#integration) · [Data contract](#data-contract) · [CLI reference](#cli-reference) · [Scope and limits](#scope-and-limits) · [Development and verification](#development-and-verification)
 
+**One minute with CPU PyTorch ≥ 2.5** · A restart can lose scheduler counters even when losses agree. Check the restored state before the first optimizer step.
+
+```bash
+python epochforkwitness.py --demo missing-extra --check-restore --summary
+```
+
+```text
+REVIEW  steps=3  first_divergence=3  restore_differences=3
+```
+
+The deliberate omission exits `1`. Three scheduler fields differ at load time. After one step, the learning-rate entry matches again. The replay comparison covers three more CPU updates.
+
 ## Why EpochForkWitness?
 
 The bundled scheduler example has identical losses on steps 3, 4 and 5. Its resumed scheduler already disagrees on step 3. Compare registered state before treating a matching loss curve as evidence of a correct restart.
@@ -82,6 +94,20 @@ Run the built-in control after installation. For your own integration, assert th
   run: python -m epochforkwitness --demo good --summary
 ```
 
+### Catch state overwritten by the next step
+
+Pass `check_restore=True` to `probe`. A nonempty `restore_differences` fails the audit even if a step later overwrites the error and `first_divergence` stays null. The latter always refers to a completed training step. Checks cover registered state plus Python and CPU Torch RNGs.
+
+To include a separate sampler generator, wrap a fresh generator in each factory call and return it as a named extra. Use the underlying generator in your step.
+
+```python
+from epochforkwitness import GeneratorState
+import torch
+
+extras = {"sampler": GeneratorState(torch.Generator().manual_seed(3))}
+draw = torch.rand((), generator=extras["sampler"].generator)
+```
+
 ## Data contract
 
 | Field | Contract |
@@ -110,6 +136,7 @@ First `steps` record from the failing report
 | Argument | Behavior |
 |---|---|
 | `--demo` | Choose `good`, `missing-rng`, `missing-optimizer` or `missing-extra`. |
+| `--check-restore` | Audit immediately after loading and report paths under `restore_differences`. |
 | `--summary` | Print a one-line verdict and counts. |
 | `--json` | Print the full report. This is the default. |
 | `--version` | Show the release version. |

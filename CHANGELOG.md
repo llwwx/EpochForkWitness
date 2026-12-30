@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Compare checkpoint state before the first resumed step with --check-restore, and register custom CPU Torch generators using GeneratorState.
+
+
 ## 0.2.1
 
 - Pin verified GitHub Actions revisions and standard runner labels.

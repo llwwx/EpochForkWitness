@@ -27,6 +27,30 @@ def differences(x, y, path="state"):
     return [] if x == y else [path]
 
 
+class GeneratorState:
+    """Register an independent CPU torch.Generator alongside scheduler state."""
+
+    def __init__(self, generator):
+        import torch
+
+        if not isinstance(generator, torch.Generator) or generator.device.type != "cpu":
+            raise ValueError("a CPU torch.Generator is required")
+        self.generator = generator
+
+    def state_dict(self):
+        return {"state": self.generator.get_state().clone()}
+
+    def load_state_dict(self, state):
+        self.generator.set_state(state["state"])
+
+
+def _state_diff(reference, resumed):
+    paths = []
+    for label, left, right in zip(("model", "optimizer", "extras"), reference, resumed):
+        paths.extend(differences(left, right, label))
+    return paths
+
+
 def probe(
     factory,
     step,
@@ -36,6 +60,8 @@ def probe(
     restore_optimizer=True,
     seed=19,
     restore_extras=True,
+    *,
+    check_restore=False,
 ):
     import torch
 
@@ -46,9 +72,15 @@ def probe(
         or not 1 <= continuation <= 100
     ):
         raise ValueError("prefix >= 1; continuation 1..100")
+    if type(check_restore) is not bool:
+        raise ValueError("check_restore must be a boolean")
+    if type(seed) is not int or not -(2**63) <= seed < 2**64:
+        raise ValueError("seed outside the PyTorch manual_seed range")
     prior = (random.getstate(), torch.random.get_rng_state())
 
     def unpack(built):
+        if not isinstance(built, (list, tuple)):
+            raise ValueError("factory must return a model and optimizer")
         if len(built) == 2:
             return (*built, {}, False)
         if len(built) != 3 or not isinstance(built[2], dict):
@@ -92,7 +124,7 @@ def probe(
         state(m2, o2, extras2)
         if set(extras) != set(extras2) or extended != extended2:
             raise ValueError("factory changed extra state objects")
-        m2.load_state_dict(snap[0])
+        m2.load_state_dict(copy.deepcopy(snap[0]) if check_restore else snap[0])
         if restore_optimizer:
             o2.load_state_dict(copy.deepcopy(snap[1]))
         if restore_extras:
@@ -101,14 +133,17 @@ def probe(
         if restore_rng:
             random.setstate(rng[0])
             torch.random.set_rng_state(rng[1])
+        restore_paths = []
+        if check_restore:
+            restore_paths = _state_diff(snap, state(m2, o2, extras2))
+            if rng[0] != random.getstate():
+                restore_paths.append("rng.python")
+            if not torch.equal(rng[1], torch.random.get_rng_state()):
+                restore_paths.append("rng.torch_cpu")
         rows = []
         for i, (loss0, s0) in enumerate(reference):
             loss1, s1 = tick(m2, o2, extras2, extended2)
-            ds = (
-                differences(s0[0], s1[0], "model")
-                + differences(s0[1], s1[1], "optimizer")
-                + differences(s0[2], s1[2], "extras")
-            )
+            ds = _state_diff(s0, s1)
             if loss1 != loss0:
                 ds.insert(0, "loss")
             rows.append(
@@ -120,13 +155,16 @@ def probe(
                 }
             )
         bad = next((r["step"] for r in rows if r["differences"]), None)
-        return {"pass": bad is None, "first_divergence": bad, "steps": rows}
+        report = {"pass": bad is None and not restore_paths, "first_divergence": bad, "steps": rows}
+        if check_restore:
+            report["restore_differences"] = sorted(restore_paths)
+        return report
     finally:
         random.setstate(prior[0])
         torch.random.set_rng_state(prior[1])
 
 
-def demo(mode):
+def demo(mode, *, check_restore=False):
     import torch
 
     def factory():
@@ -153,6 +191,7 @@ def demo(mode):
         restore_rng=mode != "missing-rng",
         restore_optimizer=mode != "missing-optimizer",
         restore_extras=mode != "missing-extra",
+        check_restore=check_restore,
     )
 
 
@@ -174,12 +213,22 @@ def main(argv=None):
         choices=["good", "missing-rng", "missing-optimizer", "missing-extra"],
         required=True,
     )
+    p.add_argument(
+        "--check-restore",
+        action="store_true",
+        help="Also compare state immediately after restore, before any update",
+    )
     a = p.parse_args(argv)
     try:
-        r = demo(a.demo)
+        r = demo(a.demo, check_restore=a.check_restore)
         if a.summary:
             verdict = "PASS" if r["pass"] else "REVIEW"
-            print(f"{verdict}  steps={len(r['steps'])}  first_divergence={r['first_divergence']}")
+            suffix = (
+                f"  restore_differences={len(r['restore_differences'])}" if a.check_restore else ""
+            )
+            print(
+                f"{verdict}  steps={len(r['steps'])}  first_divergence={r['first_divergence']}{suffix}"
+            )
         else:
             print(json.dumps(r, indent=2))
         return int(not r["pass"])

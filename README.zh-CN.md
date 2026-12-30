@@ -12,6 +12,18 @@
 
 [快速开始](#快速开始) · [集成方式](#集成方式) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [适用范围与限制](#适用范围与限制) · [开发与验证](#开发与验证)
 
+**一分钟复现，需 CPU PyTorch ≥ 2.5** · 恢复训练时，即使损失一致，调度器计数也可能丢失。在第一次优化器更新前检查恢复状态。
+
+```bash
+python epochforkwitness.py --demo missing-extra --check-restore --summary
+```
+
+```text
+REVIEW  steps=3  first_divergence=3  restore_differences=3
+```
+
+此反例退出码为 `1`。加载时已有三个调度器字段不同，第一步更新后学习率字段就恢复一致了，随后还会对照三步 CPU 训练。
+
 ## 为什么使用 EpochForkWitness
 
 示例中第 3、4、5 步的损失完全相同，但恢复后的调度器在第 3 步已经不同。判断恢复是否正确时，还需要逐项检查已注册的状态。
@@ -82,6 +94,20 @@ assert probe(factory, step, prefix=2, continuation=3)["pass"]
   run: python -m epochforkwitness --demo good --summary
 ```
 
+### 找出下一步就会被覆盖的错误
+
+给 `probe` 传入 `check_restore=True`。只要 `restore_differences` 非空，审计就会失败。即使下一步覆盖了差异、`first_divergence` 仍为 null，也能定位问题。后一个字段始终表示已完成训练步骤中的首次分歧。检查覆盖已注册状态以及 Python 与 CPU Torch 的随机状态。
+
+要纳入独立采样器，每次运行工厂函数时创建一个新的生成器，包装后以具名扩展返回。训练步骤通过下列方式使用该生成器。
+
+```python
+from epochforkwitness import GeneratorState
+import torch
+
+extras = {"sampler": GeneratorState(torch.Generator().manual_seed(3))}
+draw = torch.rand((), generator=extras["sampler"].generator)
+```
+
 ## 输入与输出
 
 | 字段 | 约束与含义 |
@@ -110,6 +136,7 @@ assert probe(factory, step, prefix=2, continuation=3)["pass"]
 | 参数 | 作用 |
 |---|---|
 | `--demo` | 必选 `good`、`missing-rng`、`missing-optimizer` 或 `missing-extra`。 |
+| `--check-restore` | 刚加载完就执行检查，差异路径写入 `restore_differences`。 |
 | `--summary` | 输出一行结论和统计量。 |
 | `--json` | 输出完整报告，默认采用此格式。 |
 | `--version` | 显示版本号。 |
