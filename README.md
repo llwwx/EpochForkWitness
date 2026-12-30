@@ -22,7 +22,7 @@ python epochforkwitness.py --demo missing-extra --check-restore --summary
 REVIEW  steps=3  first_divergence=3  restore_differences=3
 ```
 
-The deliberate omission exits `1`. Three scheduler fields differ at load time. After one step, the learning-rate entry matches again. The replay comparison covers three more CPU updates.
+The deliberate omission exits `1`. Three scheduler fields differ at load time. The replay covers three CPU updates in total (steps 3–5). The learning-rate entry matches again after the first of these updates.
 
 ## Why EpochForkWitness?
 

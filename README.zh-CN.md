@@ -22,7 +22,7 @@ python epochforkwitness.py --demo missing-extra --check-restore --summary
 REVIEW  steps=3  first_divergence=3  restore_differences=3
 ```
 
-此反例退出码为 `1`。加载时已有三个调度器字段不同，第一步更新后学习率字段就恢复一致了，随后还会对照三步 CPU 训练。
+此反例退出码为 `1`。加载时已有三个调度器字段不同。恢复后一共对照三次 CPU 更新（第 3 至 5 步），其中第一次更新后学习率字段就恢复一致了。
 
 ## 为什么使用 EpochForkWitness
 
